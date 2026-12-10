@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,6 +65,10 @@ button{cursor:pointer}
  grid-template-columns:1fr 1fr;position:relative;
  filter:drop-shadow(0 25px 40px #0008);transform-style:preserve-3d
 }
+.book.practice-mode{width:min(820px,100%);grid-template-columns:minmax(0,1fr)}
+.book.practice-mode:after{display:none}
+.book.practice-mode .page{grid-column:1;border-radius:12px;min-height:735px}
+.book.practice-mode .page-number{left:0}
 .book:after{
  content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;
  transform:translateX(-50%);z-index:5;pointer-events:none;
@@ -177,9 +180,13 @@ th{background:#e9e5dc;color:#263d5a}
 .toc p{font-size:12px;color:#9eacbf}
 .toc button{
  display:block;width:100%;text-align:left;margin:7px 0;
- background:#1a2b42;border:1px solid #354961
+ padding:11px 12px;background:#1a2b42;border:1px solid #354961;
+ color:#f3f6fb;font:600 13px 'DM Sans',sans-serif;
+ border-radius:7px;line-height:1.45;opacity:1
 }
-.toc button.selected{border-color:var(--gold);color:var(--gold)}
+.toc button:hover{background:#29415f;border-color:#8296ad;color:#fff}
+.toc button.selected{background:#3a3428;border-color:var(--gold);color:#f3d79f}
+.toc button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .overlay{display:none;position:fixed;inset:0;z-index:49;background:#0009}
 .overlay.show{display:block}
 .bottom-info{
@@ -310,7 +317,7 @@ const pages = [
  <li>Handshaking Theorem</li>
  <li>Odd-degree vertex property</li>
  <li>Simple graph edge limits</li>
- <li>Regular graphs and degree sequences</li>
+ <li>Average degree and regular graphs</li>
  </ol>
  <div class="callout"><b>Learning objective:</b> Calculate vertex degrees, count loops correctly and solve problems using the Handshaking Lemma.</div>`
 },
@@ -370,6 +377,7 @@ const pages = [
  <p>Each self-loop contributes <b>2</b> to the degree of its vertex because both ends of the edge are attached to the same vertex.</p>
  <div class="example"><div class="example-title">Example</div>
  <p>A vertex has two ordinary incident edges and one self-loop.</p>
+html
  <div class="formula">d(v) = 1 + 1 + 2 = 4</div></div>
  <div class="callout"><b>Exam trap:</b> Never count a self-loop as only one when calculating degree.</div>`
 },
@@ -508,8 +516,8 @@ addQ("Graph Fundamentals","If an edge joins vertices u and v, then u and v are c
 addQ("Graph Fundamentals","Two vertices connected by an edge are said to be:",
 ["Adjacent","Parallel","Isolated","Regular"],0,"Adjacent vertices share an edge.");
 
-addQ("Graph Fundamentals","Which of the following is a graph application?",
-["Network routing","Sorting a number only","Scalar multiplication only","String concatenation only"],0,"Computer networks and routing are standard applications of graph theory.");
+addQ("Graph Fundamentals","A graph is completely described by identifying its:",
+["Vertices and edges","Only its vertices","Only its edge labels","Only its directions"],0,"A graph is represented by its vertex set V and edge set E.");
 
 addQ("Graph Fundamentals","If V={a,b,c,d}, how many vertices are present?",
 ["2","3","4","5"],2,"The cardinality of the set V is four.");
@@ -570,7 +578,7 @@ addQ("Loops and Parallel Edges","A vertex has one loop and three ordinary incide
 ["3","4","5","6"],2,"The loop contributes 2 and the ordinary edges contribute 3. Total = 5.");
 
 addQ("Loops and Parallel Edges","A vertex has two loops and four ordinary incident edges. Its degree is:",
-["6","8","10","12"],2,"Two loops contribute 4; four ordinary edges contribute 4. Total = 8. Correct answer is option B.");
+["6","10","8","12"],2,"Two loops contribute 4; four ordinary edges contribute 4. Total = 8. Correct answer is option B.");
 
 addQ("Loops and Parallel Edges","Which feature distinguishes a self-loop from an ordinary edge?",
 ["It connects a vertex to itself","It connects different vertices","It has two different end vertices","It must be directed"],0,"A self-loop has the same vertex at both ends.");
@@ -586,34 +594,34 @@ addQ("Loops and Parallel Edges","Which graph is guaranteed to have no self-loops
 
 // 31-40: Degree and vertex types
 
-addQ("Degree and Vertex Types","The degree of a vertex is the number of:",
+addQ("Degree of a Vertex","The degree of a vertex is the number of:",
 ["Vertices in the graph","Incident edge-ends","Connected components","Faces"],1,"Degree counts incident edge-ends.");
 
-addQ("Degree and Vertex Types","A vertex of degree zero is called:",
-["Pendant vertex","Isolated vertex","Universal vertex","Adjacent vertex"],1,"An isolated vertex has no incident edges.");
+addQ("Degree of a Vertex","If a vertex has degree zero, how many incident edge-ends does it have?",
+["0","1","2","4"],0,"Degree counts incident edge-ends. A degree of zero means there are no incident edge-ends.");
 
-addQ("Degree and Vertex Types","A vertex of degree one is called:",
-["Isolated vertex","Pendant vertex","Universal vertex","Central vertex"],1,"A pendant vertex has exactly one incident edge.");
+addQ("Degree of a Vertex","A vertex has exactly one ordinary incident edge and no loop. What is its degree?",
+["0","1","2","3"],1,"Each ordinary incident edge contributes one to the degree.");
 
-addQ("Degree and Vertex Types","A vertex has 5 ordinary incident edges and no loops. Its degree is:",
+addQ("Degree of a Vertex","A vertex has 5 ordinary incident edges and no loops. Its degree is:",
 ["4","5","6","10"],1,"Each ordinary incident edge contributes one to degree.");
 
-addQ("Degree and Vertex Types","A vertex has 4 ordinary incident edges and 2 loops. Its degree is:",
-["6","8","10","12"],2,"Degree = 4 + 2(2) = 8. Correct answer is option B.");
+addQ("Degree of a Vertex","A vertex has 4 ordinary incident edges and 2 loops. Its degree is:",
+["6","10","8","12"],2,"Degree = 4 + 2(2) = 8. Correct answer is option B.");
 
-addQ("Degree and Vertex Types","In a simple graph with 9 vertices, the maximum possible degree of a vertex is:",
+addQ("Degree of a Vertex","In a simple graph with 9 vertices, the maximum possible degree of a vertex is:",
 ["7","8","9","10"],1,"A vertex can be adjacent to at most the other 8 vertices.");
 
-addQ("Degree and Vertex Types","A vertex of degree 0 in an undirected graph has:",
+addQ("Degree of a Vertex","A vertex of degree 0 in an undirected graph has:",
 ["No incident edges","Exactly one incident edge","Exactly two incident edges","A self-loop"],0,"Degree zero means no incident edge-ends.");
 
-addQ("Degree and Vertex Types","If d(v)=3, how many edge-ends are incident on v?",
+addQ("Degree of a Vertex","If d(v)=3, how many edge-ends are incident on v?",
 ["1","2","3","6"],2,"The degree is defined as the number of incident edge-ends.");
 
-addQ("Degree and Vertex Types","A vertex has one loop and one ordinary edge. Its degree is:",
+addQ("Degree of a Vertex","A vertex has one loop and one ordinary edge. Its degree is:",
 ["1","2","3","4"],2,"The loop contributes 2 and the ordinary edge contributes 1. Total = 3.");
 
-addQ("Degree and Vertex Types","In an undirected graph, a loop at v contributes to:",
+addQ("Degree of a Vertex","In an undirected graph, a loop at v contributes to:",
 ["Only another vertex","The degree of v by 2","The degree of v by 1","No vertex degree"],1,"Both endpoints of the loop are incident on v.");
 
 // 41-50: Handshaking theorem
@@ -739,73 +747,73 @@ addQ("Average Degree and Regular Graphs","A graph has 12 vertices and 24 edges. 
 ["2","3","4","6"],2,"Average degree = 2×24/12 = 4.");
 
 addQ("Average Degree and Regular Graphs","In a k-regular graph with n vertices, the sum of degrees is:",
-["n+k","nk","n/k","2n"],1,"Every one of the n vertices has degree k, so the sum is nk.");
+["n+k","nk","n/k","2n"],1,"Every one of the n vertices has degree k, so the sum of degrees is nk.");
 
 addQ("Average Degree and Regular Graphs","A 6-regular graph has 7 vertices. Can it be an undirected graph?",
 ["Yes, with 21 edges","No, because the degree sum is odd","Yes, with 42 edges","No, because degree is too small"],0,"Degree sum = 6×7=42, so E=21. This is the complete graph K7 and is valid.");
 
-// 81-90: Degree sequences
+// 81-90: Directed degrees, simple graph limits and regular graphs
 
-addQ("Degree Sequences","Which sequence cannot be a degree sequence of an undirected graph?",
-["(1,1)","(2,2,2)","(1,2,2)","(0,0,0)"],2,"The sum of (1,2,2) is 5, which is odd. It violates the Handshaking Lemma.");
+addQ("Directed Graph Degrees","A directed graph has 9 arcs. What is the sum of all in-degrees?",
+["0","9","18","81"],1,"Every directed arc enters exactly one vertex. Therefore the sum of in-degrees is 9.");
 
-addQ("Degree Sequences","Is (1,1) a graphical sequence?",
-["Yes","No","Only for directed graphs","Cannot be determined"],0,"Two vertices joined by one edge have degree sequence (1,1).");
+addQ("Directed Graph Degrees","A directed graph has 12 arcs. What is the sum of all out-degrees?",
+["6","12","24","144"],1,"Every directed arc leaves exactly one vertex. Therefore the sum of out-degrees is 12.");
 
-addQ("Degree Sequences","Is (2,2,2) graphical for a simple graph?",
-["Yes","No","Only for multigraphs","Only for directed graphs"],0,"A triangle K3 has degree sequence (2,2,2).");
+addQ("Directed Graph Degrees","A directed self-loop contributes how much to the in-degree of its vertex?",
+["0","1","2","4"],1,"A directed self-loop enters its own vertex once.");
 
-addQ("Degree Sequences","Is (0,0,0) graphical?",
-["Yes","No","Only if connected","Only if complete"],0,"Three isolated vertices realize the sequence.");
+addQ("Directed Graph Degrees","A directed self-loop contributes how much to the out-degree of its vertex?",
+["0","1","2","4"],1,"A directed self-loop leaves its own vertex once.");
 
-addQ("Degree Sequences","Is (3,3,1,1) graphical for a simple graph?",
-["Yes","No","Only if directed","Only if loops are allowed"],1,"The two degree-3 vertices must each connect to all other vertices. The other two vertices would then each have degree at least 2, contradicting degree 1.");
+addQ("Directed Graph Degrees","A directed graph has 7 arcs. What is the sum of all in-degrees and out-degrees combined?",
+["7","14","21","49"],1,"The in-degree sum is 7 and the out-degree sum is 7. Their combined sum is 14.");
 
-addQ("Degree Sequences","Which sequence is realized by a star K1,4?",
-["(4,1,1,1,1)","(2,2,2,2,2)","(3,2,1,1,1)","(4,4,4,4,4)"],0,"The central vertex has degree 4 and each of the four leaves has degree 1.");
+addQ("Simple Graph Properties","What is the maximum degree of a vertex in a simple graph with 5 vertices?",
+["3","4","5","10"],1,"A vertex can be adjacent to at most the other n−1=4 vertices.");
 
-addQ("Degree Sequences","A sequence has an odd degree sum. What can be concluded?",
-["It is always graphical","It is not graphical","It is always a tree","It is always complete"],1,"An odd sum violates the Handshaking Lemma.");
+addQ("Simple Graph Properties","What is the maximum number of edges in a simple graph with 6 vertices?",
+["12","15","18","30"],1,"Maximum edges = n(n−1)/2 = 6×5/2 = 15.");
 
-addQ("Degree Sequences","Which sequence is graphical?",
-["(1,1,1)","(3,3,1,1)","(2,2,2)","(4,1,1,1)"],2,"(2,2,2) is realized by a triangle. The other listed sequences fail graphicality checks.");
+addQ("Average Degree and Regular Graphs","A 3-regular graph has 6 vertices. How many edges does it have?",
+["6","9","12","18"],1,"For a k-regular undirected graph, E=nk/2. Thus E=6×3/2=9.");
 
-addQ("Degree Sequences","Can a simple graph with 5 vertices have degree sequence (4,4,4,4,4)?",
-["Yes","No","Only if disconnected","Only if it has loops"],0,"This is the degree sequence of K5.");
+addQ("Average Degree and Regular Graphs","A 2-regular graph has 8 vertices. How many edges does it have?",
+["4","8","12","16"],1,"For a k-regular undirected graph, E=nk/2. Thus E=8×2/2=8.");
 
-addQ("Degree Sequences","A simple graph has degree sequence (1,1,0,0). How many edges does it have?",
-["0","1","2","4"],1,"The degree sum is 2, so the number of edges is 1.");
+addQ("Average Degree and Regular Graphs","In a k-regular graph with n vertices, what is the sum of all vertex degrees?",
+["n+k","nk","n/k","2n"],1,"Every one of the n vertices has degree k, so the total degree sum is nk.");
 
-// 91-100: Mixed application
+// 91-100: Mixed Lesson Review
 
-addQ("Mixed GATE Applications","A simple graph has 7 vertices and 20 edges. Is this possible?",
+addQ("Mixed Lesson Review","A simple graph has 7 vertices and 20 edges. Is this possible?",
 ["Yes","No, maximum is 21","No, maximum is 14","No, maximum is 7"],0,"A simple graph with 7 vertices can have up to 21 edges. Therefore 20 is possible.");
 
-addQ("Mixed GATE Applications","A simple graph has 6 vertices and 16 edges. Is this possible?",
+addQ("Mixed Lesson Review","A simple graph has 6 vertices and 16 edges. Is this possible?",
 ["Yes","No, maximum is 15","Yes, if regular","Only if directed"],1,"The maximum number of edges is 6×5/2=15. Sixteen is impossible.");
 
-addQ("Mixed GATE Applications","An undirected graph has 10 edges and 4 vertices. What is its degree sum?",
+addQ("Mixed Lesson Review","An undirected graph has 10 edges and 4 vertices. What is its degree sum?",
 ["10","14","20","40"],2,"The Handshaking Lemma gives 2×10=20.");
 
-addQ("Mixed GATE Applications","A simple graph has 9 vertices. What is the maximum possible degree of one vertex?",
+addQ("Mixed Lesson Review","A simple graph has 9 vertices. What is the maximum possible degree of one vertex?",
 ["7","8","9","10"],1,"Maximum degree = 9−1 = 8.");
 
-addQ("Mixed GATE Applications","A graph has 5 vertices, and every vertex has degree 2. How many edges are present?",
+addQ("Mixed Lesson Review","A graph has 5 vertices, and every vertex has degree 2. How many edges are present?",
 ["4","5","10","20"],1,"Degree sum = 5×2=10. Hence E=10/2=5.");
 
-addQ("Mixed GATE Applications","A graph has 7 vertices, and every vertex has degree 3. Can it exist as an undirected graph?",
+addQ("Mixed Lesson Review","A graph has 7 vertices, and every vertex has degree 3. Can it exist as an undirected graph?",
 ["Yes","No, because 21 is odd","Yes, with 21 edges","No, because 7 is odd"],1,"The degree sum would be 7×3=21, which is odd. No such undirected graph exists.");
 
-addQ("Mixed GATE Applications","A simple graph has 8 vertices and 12 edges. Its average degree is:",
+addQ("Mixed Lesson Review","A simple graph has 8 vertices and 12 edges. Its average degree is:",
 ["2","3","4","6"],1,"Average degree = 2×12/8 = 3.");
 
-addQ("Mixed GATE Applications","A graph has degree sum 28. If it is undirected, how many edges does it have?",
+addQ("Mixed Lesson Review","A graph has degree sum 28. If it is undirected, how many edges does it have?",
 ["7","12","14","28"],2,"E=28/2=14.");
 
-addQ("Mixed GATE Applications","A simple graph has 8 vertices. The complement of a graph with 25 edges has how many edges?",
-["2","3","4","7"],1,"K8 has 8×7/2=28 edges. Complement edges = 28−25=3.");
+addQ("Mixed Lesson Review","A simple graph has 8 vertices. What is the maximum possible number of edges?",
+["16","24","28","32"],2,"Maximum edges = n(n−1)/2 = 8×7/2 = 28.");
 
-addQ("Mixed GATE Applications","A graph has 14 vertices and 30 edges. Every vertex has degree 4 or 5. How many vertices have degree 5?",
+addQ("Mixed Lesson Review","A graph has 14 vertices and 30 edges. Every vertex has degree 4 or 5. How many vertices have degree 5?",
 ["2","4","6","10"],1,"Let x have degree 5. Then 5x+4(14−x)=60. Solving gives x=4.");
 
 // ============================================================
@@ -815,24 +823,23 @@ addQ("Mixed GATE Applications","A graph has 14 vertices and 30 edges. Every vert
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g, ch => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[ch]);
+ }));
 }
 
-function createPracticePages(){
- for(let section=0;section<10;section++){
-  const batch=questionBank.slice(section*10,section*10+10);
-  let html=`
-  <div class="section-label">GATE PRACTICE · SET ${String(section+1).padStart(2,"0")}</div>
-  <h1>${escapeHTML(batch[0].topic)}</h1>
-  <p>Questions ${section*10+1}–${section*10+10} of 100. Select one option to check your answer and read the explanation.</p>
-  <div class="callout"><b>Practice rule:</b> Try to solve each question before selecting an option. Each question can be attempted once per page load.</div>
-  `;
+const answerState = {};
 
-  batch.forEach((q,index)=>{
-   const number=section*10+index+1;
-   html+=`
+function createPracticePages(){
+ questionBank.forEach((q,index)=>{
+  const number=index+1;
+  const setNumber=Math.floor(index/10)+1;
+  const questionInSet=(index%10)+1;
+  const setStart=Math.floor(index/10)*10;
+  const setEnd=Math.min(setStart+10,questionBank.length);
+  const html=`
+   <div class="section-label">GATE PRACTICE · SET ${String(setNumber).padStart(2,"0")}</div>
+   <h1>${escapeHTML(q.topic)}</h1>
+   <div class="practice-meta">Question ${questionInSet} of 10 · Overall ${number} of ${questionBank.length}</div>
    <div class="question" data-question="${number}">
-    <div class="section-label">QUESTION ${number} · ${escapeHTML(q.topic)}</div>
     <div class="question-title">${escapeHTML(q.question)}</div>
     ${q.options.map((option,optionIndex)=>`
      <button type="button" data-option="${optionIndex}" onclick="answer(this,${optionIndex===q.correct})">
@@ -843,21 +850,24 @@ function createPracticePages(){
      <b>Correct answer: ${"ABCD"[q.correct]} — ${escapeHTML(q.options[q.correct])}</b>
      <br><br>${escapeHTML(q.explanation)}
     </div>
-   </div>`;
-  });
-
-  html+=`
-  <div class="callout" id="practiceScore${section}">
-   Set progress: 0 / 10 attempted.
-  </div>
+   </div>
+   <div class="practice-progress" id="practiceProgress${setNumber}">
+    Set ${setNumber} progress: 0 / 10 attempted · 0 correct.
+   </div>
+   <div class="callout"><b>Practice instruction:</b> Select one option. The explanation appears immediately after your answer.</div>
   `;
-
   pages.push({
-   title:`Practice Set ${String(section+1).padStart(2,"0")}`,
-   body:html
+   title:`Set ${String(setNumber).padStart(2,"0")} · Q${String(questionInSet).padStart(2,"0")} — ${q.topic}`,
+   body:html,
+   practice:true,
+   questionNumber:number,
+   setNumber:setNumber,
+   setStart:setStart,
+   setEnd:setEnd
   });
- }
+ });
 }
+
 createPracticePages();
 
 // ============================================================
@@ -866,8 +876,6 @@ createPracticePages();
 
 let current=0;
 let fontSize=17;
-let score=0;
-let answered=0;
 let touchX=0;
 
 const book=document.getElementById("book");
@@ -876,14 +884,19 @@ const body=document.body;
 function render(){
  book.innerHTML="";
  const mobile=innerWidth<=760;
- const indices=mobile?[current]:[current,current+1];
+ const currentPage=pages[current];
+ const currentIsPractice=!!currentPage?.practice;
+ const nextIsPractice=!!pages[current+1]?.practice;
+ const singlePage=mobile||currentIsPractice||nextIsPractice;
+ book.classList.toggle("practice-mode",currentIsPractice);
+ const indices=singlePage?[current]:[current,current+1];
 
  indices.forEach((i,j)=>{
   if(i>=pages.length)return;
 
   const data=pages[i];
   const el=document.createElement("article");
-  el.className="page "+(mobile?"active":j===0?"left":"right");
+  el.className="page "+(singlePage?"active":j===0?"left":"right")+(data.practice?" practice-page":"");
   el.style.fontSize=fontSize+"px";
 
   if(data.cover){
@@ -902,6 +915,23 @@ function render(){
   }
 
   book.appendChild(el);
+
+  if(data.practice){
+   const qEl=el.querySelector(".question");
+   const saved=answerState[data.questionNumber];
+   if(saved&&qEl){
+    const correctIndex=questionBank[data.questionNumber-1].correct;
+    qEl.dataset.done="1";
+    qEl.querySelectorAll("button").forEach(button=>{
+     button.disabled=true;
+     const option=Number(button.dataset.option);
+     if(option===correctIndex)button.classList.add("correct-choice");
+     if(option===saved.selected&&option!==correctIndex)button.classList.add("wrong-choice");
+    });
+    qEl.querySelector(".answer").classList.add("show");
+   }
+   updateSetProgress(data.setNumber);
+  }
  });
 
  document.getElementById("pageInput").value=current+1;
@@ -1016,51 +1046,34 @@ function showBookmarks(){
 function answer(btn,correct){
  const q=btn.closest(".question");
  if(!q||q.dataset.done)return;
-
- q.dataset.done="1";
- answered++;
-
+ const questionNumber=Number(q.dataset.question);
  const selectedIndex=Number(btn.dataset.option);
-
- if(correct){
-  score++;
-  btn.classList.add("correct-choice");
- }else{
-  btn.classList.add("wrong-choice");
-
-  const questionNumber=Number(q.dataset.question);
-  const correctIndex=questionBank[questionNumber-1].correct;
-  const correctButton=q.querySelector(
-   `[data-option="${correctIndex}"]`
-  );
-
+ const actualCorrect=questionBank[questionNumber-1].correct===selectedIndex;
+ answerState[questionNumber]={selected:selectedIndex,correct:actualCorrect};
+ q.dataset.done="1";
+ q.querySelectorAll("button").forEach(b=>b.disabled=true);
+ btn.classList.add(actualCorrect?"correct-choice":"wrong-choice");
+ if(!actualCorrect){
+  const correctButton=q.querySelector(`[data-option="${questionBank[questionNumber-1].correct}"]`);
   if(correctButton)correctButton.classList.add("correct-choice");
  }
-
- q.querySelectorAll("button").forEach(b=>b.disabled=true);
  q.querySelector(".answer").classList.add("show");
+ updateSetProgress(Math.floor((questionNumber-1)/10)+1);
+ showToast(actualCorrect?"Correct answer!":"Check the explanation");
+}
 
- const practiceBox=q.parentElement.querySelector('[id^="practiceScore"]');
-
- if(practiceBox){
-  const questions=[...q.parentElement.querySelectorAll(".question")];
-  const attemptedCount=questions.filter(
-   item=>item.dataset.done==="1"
-  ).length;
-
-  const correctCount=questions.filter(item=>{
-   if(item.dataset.done!=="1")return false;
-   const number=Number(item.dataset.question);
-   return item.querySelector(".correct-choice")?.dataset.option===
-    String(questionBank[number-1].correct);
-  }).length;
-
-  practiceBox.textContent=
-   "Set progress: "+attemptedCount+" / 10 attempted · "+
-   correctCount+" correct.";
+function updateSetProgress(setNumber){
+ const start=(setNumber-1)*10+1;
+ const end=Math.min(start+9,questionBank.length);
+ let attempted=0,correct=0;
+ for(let n=start;n<=end;n++){
+  if(answerState[n]){
+   attempted++;
+   if(answerState[n].correct)correct++;
+  }
  }
-
- showToast(correct?"Correct answer!":"Check the explanation");
+ const box=document.getElementById("practiceProgress"+setNumber);
+ if(box)box.textContent=`Set ${setNumber} progress: ${attempted} / ${end-start+1} attempted · ${correct} correct.`;
 }
 
 function showToast(msg){
